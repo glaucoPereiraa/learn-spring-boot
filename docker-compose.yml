@@ -1,0 +1,19 @@
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:8.0
+    restart: unless-stopped
+    platform: linux/amd64
+    environment:
+        MYSQL_DATABASE: springdatabase
+        MYSQL_USER: spring
+        MYSQL_PASSWORD: springpassword
+        MYSQL_ROOT_PASSWORD: springpassword
+    volumes:
+        - dbdata:/var/lib/mysql
+    ports:
+        - "3388:3306"
+
+volumes:
+    dbdata:
+        driver: local
