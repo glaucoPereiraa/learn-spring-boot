@@ -1,43 +1,53 @@
 package br.com.starling.services;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Optional;
 import java.util.logging.Logger;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.com.starling.model.Person;
+import br.com.starling.repository.PersonRepositoryInterface;
 
 @Service
 public class PersonService {
-
-    private final AtomicLong counter = new AtomicLong();
     private Logger logger = Logger.getLogger(PersonService.class.getName());
 
-    public Person getById(String id) {
+    @Autowired
+    PersonRepositoryInterface personRepository;
+
+    public Optional<Person> getById(Long id) {
         logger.info("Getting person by id: " + id);
-        return this.mockNewPerson();
+        return this.personRepository.findById(id);
     }
 
     public List<Person> getAll() {
         logger.info("Getting all persons");
-        List<Person> persons = new ArrayList<Person>();
-
-        for (int i = 0; i < 10; i++) {
-            persons.add(this.mockNewPerson());
-        }
-
-        return persons;
+        return this.personRepository.findAll();
     }
 
-    private Person mockNewPerson() {
-        Person person = new Person();
-        person.setId(counter.incrementAndGet());
-        person.setName("name");
-        person.setLastName("lastName");
-        person.setAddress("address");
-        person.setGender("gender");
-        return person;
+    public Person save(Person person) {
+        logger.info("Saving person: " + person);
+        return this.personRepository.save(person);
+    }
+
+    public Optional<Person> update(Long id, Person person) {
+        logger.info("Updating person: " + person);
+
+        Optional<Person> optionalPerson = this.personRepository.findById(id);
+
+        if (optionalPerson.isPresent()) {
+            person.setId(id);
+
+            return Optional.of(this.personRepository.save(person));
+        }
+
+        return Optional.empty();
+    }
+
+    public void delete(Long id) {
+        logger.info("Deleting person by id: " + id);
+        this.personRepository.deleteById(id);
     }
 }

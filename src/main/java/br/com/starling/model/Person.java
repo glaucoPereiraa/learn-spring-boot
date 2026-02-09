@@ -3,27 +3,19 @@ package br.com.starling.model;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
 public class Person implements Serializable {
 
-    private static final long serialVersionUID = 1L;
-
+    @Id @GeneratedValue
     private Long id;
     private String name;
     private String lastName;
     private String address;
     private String gender;
-
-    // public static Person New(Long id, String name, String lastName, String address, String gender) {
-
-    //     Person person = new Person();
-    //     person.id = id;
-    //     person.name = name;
-    //     person.lastName = lastName;
-    //     person.address = address;
-    //     person.gender = gender;
-
-    //     return person;
-    // }
 
     public Long getId() {
         return id;
