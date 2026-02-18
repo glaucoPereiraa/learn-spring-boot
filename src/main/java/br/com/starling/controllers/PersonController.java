@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.com.starling.DTO.person.PersonDto;
 import br.com.starling.exception.ResourceNotFoundException;
-import br.com.starling.model.Person;
 import br.com.starling.services.PersonService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,7 +28,7 @@ class PersonController {
         path = "/{id}",
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    public Person getById(@PathVariable String id) {
+    public PersonDto getById(@PathVariable String id) {
 
         return personService.getById(Long.parseLong(id))
             .orElseThrow( () -> new ResourceNotFoundException("Person not found") );
@@ -37,7 +37,7 @@ class PersonController {
     @GetMapping(
         produces = MediaType.APPLICATION_JSON_VALUE
     )
-    public List<Person> getAll() {
+    public List<PersonDto> getAll() {
         return personService.getAll();
     }
 
@@ -45,7 +45,7 @@ class PersonController {
         produces = MediaType.APPLICATION_JSON_VALUE,
         consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    public Person create(@RequestBody Person entity) {
+    public PersonDto create(@RequestBody PersonDto entity) {
         return personService.save(entity);
     }
 
@@ -54,7 +54,7 @@ class PersonController {
         produces = MediaType.APPLICATION_JSON_VALUE,
         consumes = MediaType.APPLICATION_JSON_VALUE
     )
-    public Person updated(@PathVariable String id, @RequestBody Person entity) {
+    public PersonDto updated(@PathVariable String id, @RequestBody PersonDto entity) {
         return this.personService.update(Long.parseLong(id), entity)
             .orElseThrow( () -> new ResourceNotFoundException("Person not found") );
     }

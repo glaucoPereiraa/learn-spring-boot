@@ -5,8 +5,11 @@ import java.util.Optional;
 import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import br.com.starling.DTO.person.PersonDto;
+import br.com.starling.mapper.PersonMapper;
 import br.com.starling.model.Person;
 import br.com.starling.repository.PersonRepositoryInterface;
 
@@ -17,37 +20,61 @@ public class PersonService {
     @Autowired
     PersonRepositoryInterface personRepository;
 
-    public Optional<Person> getById(Long id) {
+    public Optional<PersonDto> getById(Long id) {
         logger.info("Getting person by id: " + id);
-        return this.personRepository.findById(id);
+
+        if (id == null) {
+            return Optional.empty();
+        }
+
+        Optional<Person> person = this.personRepository.findById(id);
+
+        if (person.isEmpty()) {
+            return Optional.empty();
+        }
+
+        return Optional.of(PersonMapper.toDTO(person.get()));
     }
 
-    public List<Person> getAll() {
+    public List<PersonDto> getAll() {
         logger.info("Getting all persons");
-        return this.personRepository.findAll();
+
+        List<Person> persons = this.personRepository.findAll();
+
+        return PersonMapper.toDTOs(persons);
     }
 
-    public Person save(Person person) {
+    public PersonDto save(PersonDto person) {
         logger.info("Saving person: " + person);
-        return this.personRepository.save(person);
+
+        Person personEntity = this.personRepository.save(PersonMapper.toEntity(person));
+
+        return PersonMapper.toDTO(personEntity);
     }
 
-    public Optional<Person> update(Long id, Person person) {
+    public Optional<PersonDto> update(Long id, PersonDto person) {
         logger.info("Updating person: " + person);
 
         Optional<Person> optionalPerson = this.personRepository.findById(id);
 
         if (optionalPerson.isPresent()) {
-            person.setId(id);
+            Person personUpdate = optionalPerson.get();
+            personUpdate.setId(personUpdate.getId());
+            personUpdate.setName(person.getName());
+            personUpdate.setLastName(person.getLastName());
+            personUpdate.setAddress(person.getAddress());
+            personUpdate.setGender(person.getGender());
 
-            return Optional.of(this.personRepository.save(person));
+            return Optional.of(PersonMapper.toDTO(this.personRepository.save(personUpdate)));
         }
 
         return Optional.empty();
     }
 
-    public void delete(Long id) {
+    public ResponseEntity<?> delete(Long id) {
         logger.info("Deleting person by id: " + id);
         this.personRepository.deleteById(id);
+
+        return ResponseEntity.noContent().build();
     }
 }
