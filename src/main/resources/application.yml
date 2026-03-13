@@ -8,9 +8,14 @@ spring:
     password: springpassword
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: validate
+    show-sql: false
     open-in-view: false
+  # flyway:
+  #   enabled: true
+  #   baseline-on-migrate: true
+  #   locations: db/migration
 logging:
   level:
-    root: WARN
+    # root: INFO
+    br.com.starling: DEBUG

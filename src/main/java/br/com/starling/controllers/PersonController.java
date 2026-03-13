@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.starling.DTO.person.PersonDto;
+import br.com.starling.DTO.person.PersonDtoV2;
 import br.com.starling.exception.ResourceNotFoundException;
 import br.com.starling.services.PersonService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -47,6 +48,15 @@ class PersonController {
     )
     public PersonDto create(@RequestBody PersonDto entity) {
         return personService.save(entity);
+    }
+
+    @PostMapping(
+        produces = MediaType.APPLICATION_JSON_VALUE,
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        path = "/v2"
+    )
+    public PersonDtoV2 create(@RequestBody PersonDtoV2 dtoV2) {
+        return personService.saveV2(dtoV2);
     }
 
     @PutMapping(

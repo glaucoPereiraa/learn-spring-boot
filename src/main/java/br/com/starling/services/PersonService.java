@@ -9,7 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import br.com.starling.DTO.person.PersonDto;
+import br.com.starling.DTO.person.PersonDtoV2;
 import br.com.starling.mapper.PersonMapper;
+import br.com.starling.mapper.PersonMapperV2;
 import br.com.starling.model.Person;
 import br.com.starling.repository.PersonRepositoryInterface;
 
@@ -50,6 +52,14 @@ public class PersonService {
         Person personEntity = this.personRepository.save(PersonMapper.toEntity(person));
 
         return PersonMapper.toDTO(personEntity);
+    }
+
+    public PersonDtoV2 saveV2(PersonDtoV2 person) {
+        logger.info("Saving person v2: " + person);
+
+        Person personEntity = this.personRepository.save(PersonMapperV2.toEntity(person));
+
+        return PersonMapperV2.toDTO(personEntity);
     }
 
     public Optional<PersonDto> update(Long id, PersonDto person) {

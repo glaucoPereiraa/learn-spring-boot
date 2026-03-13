@@ -1,6 +1,7 @@
 package br.com.starling.model;
 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.Objects;
 
 import jakarta.persistence.Entity;
@@ -16,6 +17,7 @@ public class Person implements Serializable {
     private String lastName;
     private String address;
     private String gender;
+    private Date birthDay;
 
     public Long getId() {
         return id;
@@ -55,6 +57,14 @@ public class Person implements Serializable {
 
     public void setGender(String gender) {
         this.gender = gender;
+    }
+
+    public Date getBirthDay() {
+        return birthDay;
+    }
+
+    public void setBirthDay(Date birthDay) {
+        this.birthDay = birthDay;
     }
 
     public boolean equals(Person person) {
